@@ -1,5 +1,9 @@
-"""Compose the v2 front page for news-image-20261203.
+"""Compose the v2b front page for news-image-20261203.
 
+Iteration of the v2 page: an independent date audit found nine
+briefs whose events fell on other days, so those nine slots were
+swapped for stories verified live as genuine Thu 3 Dec 2026
+events (releases, rulings, votes and arrivals of that day).
 Written fresh for the iteration round. The page is a broadsheet
 front cover: a big serif masthead, a strip of the day's key
 numbers, three hero stories and four cards illustrated with
@@ -17,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCENES = os.path.join(HERE, "scenes")
-OUT = os.path.join(HERE, "..", "entry-v2-raw.png")
+OUT = os.path.join(HERE, "..", "entry-v2b-raw.png")
 
 S = 2                      # supersample factor
 W = 1024 * S
@@ -129,7 +133,7 @@ CARDS = [
     dict(img="mauritania.jpg", kick="NOUADHIBOU - MIGRATION",
          head="224 LOST OFF MAURITANIA",
          body="The toll from the Senegal boat that sank on 1 Dec was "
-              "confirmed in today's coverage: 224 dead of 395 "
+              "confirmed in today's coverage (BBC): 224 dead of 395 "
               "aboard, 171 survived, on the Atlantic route to "
               "Spain's Canaries."),
     dict(img="seoul.jpg", kick="SEOUL - COURTS",
@@ -156,13 +160,13 @@ BRIEFS = [
     ("US", "Epstein Files Act II reaches Trump's desk - Senate unanimous, House 419-4"),
     ("US", "Nvidia's Jensen Huang grilled by senators over China chip access"),
     ("US", "Trump: rates should fall - Fed chair Warsh phoned him 'just to say hello'"),
-    ("TECH", "Big Tech urges the world: adopt post-quantum encryption as AI advances"),
-    ("US", "Supreme Court justices signal scepticism toward powerful-rifle bans"),
+    ("TECH", "STMicro to buy Portugal's PICadvanced for AI data-centre photonics"),
+    ("US", "Ohio recount begins after 2,567 uncounted ballots flip a House race"),
     ("EUROPE", "Denmark to join France's nuclear-deterrence initiative"),
     ("FRANCE", "Poverty hits a 20-year high: 5.6 million people in metro France"),
-    ("UK", "Counterterror police arrest two in London over Iran spying claims"),
+    ("UK", "Norway selects UK-built helicopters to fly from its new frigates"),
     ("GERMANY", "Berlin warns Putin after strike damaged German embassy in Kyiv"),
-    ("EUROZONE", "Unemployment edges up to 6.6% in October, from 6.5%"),
+    ("EUROZONE", "Producer prices leap 13.1% in a year as energy costs surge - Eurostat"),
     ("ISRAEL", "Eisenkot's bid to oust Netanyahu back on track as snag clears"),
     ("LEBANON", "Protesters block Beirut roads as Hezbollah case goes to court"),
     ("CHINA", "RatingDog services PMI 51.4 for November, beating 50.6 forecast"),
@@ -172,13 +176,13 @@ BRIEFS = [
     ("NEPAL", "Thousands missing in the August floods are declared dead"),
     ("INDIA", "Sensex -263 to 83,367.37; Nifty -21.5 - third straight loss"),
     ("INDIA FX", "Rupee closes 92.97 per dollar, down 2 paise"),
-    ("HORN", "UN chief Guterres warns of growing famine threat in the Horn"),
-    ("C. AFRICA", "Seven US-deported migrants injured in fire at housing facility"),
+    ("ETHIOPIA", "Lawmakers approve a presidential system; Abiy to become president"),
+    ("CAMEROON", "2027 financing needs climb to $6bn as the budget deficit widens"),
     ("GAMBIA", "Would-be migrants hope the next president can create jobs at home"),
     ("HAITI", "New public hospital opens after gang violence shut the main one"),
-    ("PARAGUAY", "Former first lady charged in a $350,000 money-laundering case"),
-    ("BRAZIL", "Authorities warn the Amazon faces a worsening wildfire season"),
-    ("FIJI", "National disaster declared over an unprecedented drought"),
+    ("VENEZUELA", "Gonzalez lands in Caracas, ending two years of exile in Spain"),
+    ("BRAZIL", "Industrial output slips 0.2% in October, extending the downturn - IBGE"),
+    ("FIJI", "Australia commits FJ$4m-plus to the drought response, handed over in Suva"),
     ("WMO", "El Nino to peak Dec-Jan: ~100% chance it lasts through March"),
     ("OMAHA", "Tributes pour in for Warren Buffett, 96 (died 1 Dec, labelled)"),
     ("KYIV", "City declares Friday a day of mourning for this week's victims"),
@@ -356,10 +360,11 @@ def build_page():
     # footer
     fy = 1988
     d.rectangle([M, fy - 10, W - M, fy - 6], fill=INK)
-    foot = ("DATE CHECK: all headlines reported Thu 3 Dec 2026. Dated honestly: the boat sank 1 Dec "
-            "(toll confirmed 2-3 Dec); Buffett died 1 Dec (tributes 3 Dec); the Epstein bill passed the "
-            "Senate 2 Dec (it reached Trump's desk 3 Dec); * China's space test was October (Pentagon "
-            "confirmed 1-2 Dec). EXCLUDED as other days' news: Spain's election, the Davis Cup, the Qatar GP.")
+    foot = ("DATE CHECK: every story here is a Thu 3 Dec 2026 event, release or ruling, except four "
+            "labelled in place: the boat sank 1 Dec (toll confirmed 2-3 Dec); Buffett died 1 Dec "
+            "(tributes 3 Dec); the Epstein bill passed the Senate 2 Dec (reached Trump's desk 3 Dec); "
+            "* China's space test was October (Pentagon confirmed 1-2 Dec). EXCLUDED as other days' "
+            "news: Spain's election, the Davis Cup, the Qatar GP.")
     block(d, (M, fy), foot, F(SANS_R, 18), GREY, W - 2 * M, 24, 2)
     return canvas
 
@@ -369,7 +374,7 @@ def main():
     page = page.resize((1024, 1024), Image.LANCZOS)
     page.save(OUT, optimize=True)
     thumb = page.resize((300, 300), Image.LANCZOS)
-    thumb.save(os.path.join(HERE, "..", "thumb-v2.png"))
+    thumb.save(os.path.join(HERE, "..", "thumb-v2b.png"))
     print("stories:", TOTAL_STORIES, "briefs:", len(BRIEFS))
     print("wrote", OUT, os.path.getsize(OUT))
 
